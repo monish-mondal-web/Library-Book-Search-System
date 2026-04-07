@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Book Search System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <main class="library-app">
+    <header class="topbar" aria-label="Library overview">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">L</div>
+        <div class="brand-copy">
+          <p class="brand-kicker">Digital Library</p>
+          <h1>Book Search System</h1>
+        </div>
+      </div>
+
+      <div class="topbar-pills">
+        <span class="topbar-pill">Realtime search</span>
+        <span class="topbar-pill">Indexed lookup</span>
+      </div>
+    </header>
+
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <span class="eyebrow">Professional Catalog Search</span>
+        <h2>Search your collection with a cleaner, calmer library interface.</h2>
+        <p>
+          Built to feel like a polished product, not a classroom demo. Search by title,
+          author, book ID, or status with fast exact matching and ranked partial results.
+        </p>
+
+        <div class="hero-points" aria-label="Key features">
+          <span class="hero-point">Merge sorted catalog</span>
+          <span class="hero-point">Hash map exact title lookup</span>
+          <span class="hero-point">Binary search verification</span>
+          <span class="hero-point">Linear partial matching</span>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <section class="search-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-label">Search Library</p>
+              <h3>Find the right book instantly</h3>
+            </div>
+            <span class="panel-badge">Live</span>
+          </div>
+
+          <label class="sr-only" for="searchInput">Search books</label>
+          <div class="search-input-wrapper">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10.5 4a6.5 6.5 0 1 0 4.04 11.59l4.43 4.43 1.41-1.41-4.43-4.43A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"></path>
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search books..."
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button id="clearSearch" class="clear-search hidden" type="button" aria-label="Clear search">Clear</button>
+          </div>
+
+          <p class="search-hint">
+            Try <span>clean code</span>, <span>robert c. martin</span>, <span>LB-1006</span>, or <span>available</span>
+          </p>
+        </section>
+
+        <section class="stats-grid" aria-label="Library statistics">
+          <article class="stat-card">
+            <span>Total Books</span>
+            <strong id="totalBooks">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Available</span>
+            <strong id="availableBooks">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Issued</span>
+            <strong id="issuedBooks">0</strong>
+          </article>
+        </section>
+      </div>
+    </section>
+
+    <section class="catalog-shell">
+      <div class="catalog-header">
+        <div class="catalog-title">
+          <p class="panel-label">Book Collection</p>
+          <h3 id="resultCount" aria-live="polite">0 books found</h3>
+        </div>
+
+        <div class="search-stage-card">
+          <p class="panel-label">Search Method</p>
+          <h4 id="searchStage">Catalog View</h4>
+          <p id="searchMeta" class="search-meta">
+            Catalog sorted with merge sort and ready for live search.
+          </p>
+        </div>
+      </div>
+
+      <p id="activeSearch" class="active-search hidden" aria-live="polite"></p>
+
+      <section id="bookGrid" class="book-grid" aria-live="polite"></section>
+
+      <section id="noResults" class="no-results hidden" aria-live="polite">
+        <div class="no-results-icon">?</div>
+        <h3>No results found</h3>
+        <p>Try another title, author, status, or book ID. Partial keyword search is enabled.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
